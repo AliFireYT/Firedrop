@@ -26,6 +26,10 @@ jobs:
           java-version: 17
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: latest
+          packages: platform-tools;platforms;android-37;build-tools;37.0.0;ndk;27.1.12297006
+          accept-android-sdk-licenses: true
       - name: Install JavaScript dependencies
         run: npm ci
       - name: Prepare local environment
