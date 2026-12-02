@@ -26,7 +26,7 @@ react {
 
     /* Bundling */
     //   A list containing the node command and its flags. Default is just 'node'.
-    nodeExecutableAndArgs = ["/Users/exentrich/.nvm/versions/node/v24.13.1/bin/node"]
+    // Use the Node.js executable available on the current build machine.
     //
     //   The command to run when bundling. By default is 'bundle'
     // bundleCommand = "ram-bundle"
@@ -81,7 +81,7 @@ android {
 
     namespace "io.raindrop.raindropio"
     defaultConfig {
-        applicationId "io.raindrop.raindropio"
+        applicationId "com.alifire.firedrop"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode project.env.get("APP_VERSION_CODE").toInteger()+8694217 //need to fix weird google play old releases with giant version code
@@ -140,4 +140,4 @@ dependencies {
     }
 }
 
-apply plugin: 'com.google.gms.google-services'
+// Firebase Messaging remains enabled. Apply Google Services only when the app-specific\n// google-services.json is supplied; never commit credentials to this repository.\nif (file('google-services.json').exists()) {\n    apply plugin: 'com.google.gms.google-services'\n}
