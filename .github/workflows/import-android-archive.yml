@@ -1,0 +1,47 @@
+name: Import Android archive
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Extract source archive and commit files
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f android-master.zip ]; then
+            echo "No archive found; nothing to import."
+            exit 0
+          fi
+
+          mkdir -p /tmp/firedrop-import
+          unzip -q android-master.zip -d /tmp/firedrop-import
+          SOURCE_DIR="/tmp/firedrop-import/android-master"
+
+          test -d "$SOURCE_DIR"
+          test -f "$SOURCE_DIR/package.json"
+          test -d "$SOURCE_DIR/android"
+          test -d "$SOURCE_DIR/src"
+
+          cp -a "$SOURCE_DIR/." .
+          test -f package.json
+          test -d android
+          test -d src
+
+          rm -f android-master.zip
+          rm -f .github/workflows/import-android-archive.yml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Android source into Firedrop"
+          git push
