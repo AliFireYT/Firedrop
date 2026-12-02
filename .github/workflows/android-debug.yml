@@ -30,10 +30,10 @@ jobs:
           cmdline-tools-version: latest
           packages: "platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.1.12297006"
           accept-android-sdk-licenses: true
-      - name: Install JavaScript dependencies
-        run: npm ci
       - name: Prepare local environment
         run: cp .env.example .env
+      - name: Install JavaScript dependencies
+        run: npm ci
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
