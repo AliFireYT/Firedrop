@@ -1,29 +1,22 @@
-# Raindrop.io Android app
-[<img src="http://pluspng.com/img-png/get-it-on-google-play-badge-png-open-2000.png" height="48">](https://play.google.com/store/apps/details?id=io.raindrop.raindropio)
+# Firedrop Android
 
-Official Android client for Raindrop.io. This repository does not include any credentials or other sensitive information.
+Firedrop is an independent Android app project based on the Raindrop.io Android client source.
 
-I decided to open-source it to be more transparent with users about what exactly the app does on your device, and so that anyone can follow the development progress.
+## Android build
 
-I am open to all kinds of contributions. If you find a bug or have an improvement in mind, feel free to submit an issue or a pull request!
+Requirements: Node.js >= 22.13, JDK supported by the Android Gradle Plugin, Android SDK, and Android SDK Platform 37.
 
-##### App features:
-- Truly native look and feel
-- Share extension
-- Sign in with Google or Apple
-- Theme support
-- Multilingual UI
+1. Copy `.env.example` to `.env`.
+2. Install dependencies with `npm ci`.
+3. Build a debug APK with `npm run build:debug`.
+4. Build a release APK with `npm run build`. A release signing keystore must be configured separately.
 
-##### Folder structure:
-- src
-    - *assets* — static files
-    - *co* — common React components
-    - *data* — Redux store (this code is also shared with the Raindrop.io web app)
-    - *local* — Redux store specific to this app
-    - *modules* — navigation, i18n, etc.
-    - *screens*
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-## Install
-1. Rename `.env.example` to `.env`
-2. `npm i`
-3. `react-native run-android`
+## Firebase and sign-in
+
+Firebase Messaging dependencies and native integration are retained. The Google Services Gradle plugin is applied when an app-specific `android/app/google-services.json` exists. Keep that file private and do not commit it. Google/Apple sign-in configuration is supplied through the local `.env` file.
+
+## Important
+
+Changing the Android application ID does not create a new backend. The current app source still contains Raindrop service endpoints and account integration; those must be reviewed before treating Firedrop as an independent service.
