@@ -1,13 +1,13 @@
 {
-  "name": "rn3",
+  "name": "firedrop",
   "version": "0.0.1",
   "private": true,
   "scripts": {
     "start": "react-native start --client-logs",
     "local": "react-native run-android",
     "local:prod": "react-native run-android --mode=release",
-    "build": "cd android && ./gradlew bundleRelease",
-    "clean": "cd android && rm -rf .gradle .idea build app/.cxx app/.gradle app/build app/release app/app.iml local.properties rn3.iml && ./gradlew clean",
+    "build": "cd android && ./gradlew assembleRelease",\n    "build:debug": "cd android && ./gradlew assembleDebug",\n    "build:bundle": "cd android && ./gradlew bundleRelease",
+    "clean": "cd android && rm -rf .gradle .idea build app/.cxx app/.gradle app/build app/release app/app.iml local.properties Firedrop.iml && ./gradlew clean",
     "lint": "eslint .",
     "postinstall": "patch-package && sync-dotenv"
   },
