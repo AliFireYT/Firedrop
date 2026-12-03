@@ -107,22 +107,22 @@ const oled = _.merge({}, dark, {
 
 const fire = _.merge({}, dark, {
     color: {
-        accent: '#FF5A1F',
-        orange: '#FF5A1F',
-        border: '#FF5A1F55'
+        accent: '#FF7847',
+        orange: '#FF7847',
+        border: '#D98B6240'
     },
     text: {
-        regular: '#FF5A1F',
-        secondary: '#FF5A1F',
-        tertiary: '#FF5A1F',
-        disabled: '#80503C'
+        regular: '#F6E9DC',
+        secondary: '#C9AD98',
+        tertiary: '#9C806B',
+        disabled: '#80634F'
     },
     background: {
         regular: '#241708',
-        alternative: '#321F0D',
-        sidebar: '#1B1005',
-        disabled: '#FF5A1F18',
-        keyboard: '#3B2615'
+        alternative: '#302013',
+        sidebar: '#1D1209',
+        disabled: '#FFFFFF0D',
+        keyboard: '#3A291D'
     }
 })
 
