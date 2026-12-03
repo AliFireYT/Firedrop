@@ -226,7 +226,6 @@
   "logOutOfAllDevices": "Log af alle enheder",
   "tabs": "Faner",
   "permissions": "Tilladelser",
-  "FiredropTagline": "Alt-i-en bogmærkeadministrator",
   "buttons": "Knapper",
   "highlightSavedPages": "Fremhæv gemte sider",
   "appearance": "Udseende",
@@ -290,7 +289,6 @@
   "extOpenWebsite": "Åbn Firedrop hjemmeside",
   "extOpenSidePanel": "Åbn sidebjælke",
   "extOpenApp": "Åbn app",
-  "extInFiredrop": "i Firedrop",
   "disableTfa": "Deaktiver tofaktorgodkendelse",
   "bookmarkSaved": "Bogmærke gemt",
   "openAllBookmarks": "Åbn alle bogmærker",
@@ -430,5 +428,7 @@
   "selected": "Selected",
   "automatically": "Automatically",
   "shareExtension": "Udvidelse til \"Del\"",
-  "changeLaterInSettings": "You can change these options later in settings"
+  "changeLaterInSettings": "You can change these options later in settings",
+  "raindropTagline": "Alt-i-en bogmærkeadministrator",
+  "extInRaindrop": "i Firedrop"
 }
