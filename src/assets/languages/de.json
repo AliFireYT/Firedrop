@@ -226,7 +226,6 @@
   "logOutOfAllDevices": "Bei allen Endgeräten ausloggen",
   "tabs": "Tabs",
   "permissions": "Berechtigungen",
-  "FiredropTagline": "All-in-One-Lesezeichen-Manager",
   "buttons": "Buttons",
   "highlightSavedPages": "Bereits gespeicherte Seite hervorheben",
   "appearance": "Aussehen",
@@ -293,7 +292,6 @@
   "extOpenWebsite": "Firedrop Website öffnen",
   "extOpenSidePanel": "Seitenleiste öffnen",
   "extOpenApp": "App öffnen",
-  "extInFiredrop": "in Firedrop",
   "disableTfa": "Zwei-Faktor-Authentifizierung deaktivieren",
   "bookmarkSaved": "Lesezeichen gespeichert",
   "openAllBookmarks": "Alle Lesezeichen öffnen",
@@ -433,5 +431,7 @@
   "selected": "Selected",
   "automatically": "Automatically",
   "shareExtension": "Erweiterung für „Teilen\"",
-  "changeLaterInSettings": "You can change these options later in settings"
+  "changeLaterInSettings": "You can change these options later in settings",
+  "raindropTagline": "All-in-One-Lesezeichen-Manager",
+  "extInRaindrop": "in Firedrop"
 }
