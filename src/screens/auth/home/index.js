@@ -18,7 +18,7 @@ function AuthWelcome({ navigation }) {
 	return (
 		<WelcomeView>
 			<IntroView>
-				<Image source={require('./assets/logoBig.png')} fadeDuration={0} />
+				<Image source={require('./assets/logoBig.png')} fadeDuration={0} style={{ width: 96, height: 96 }} />
 				<IntroTitle>{t.s('welcome')} Firedrop</IntroTitle>
 				<IntroSubtitle>{t.s('raindropTagline')}</IntroSubtitle>
 			</IntroView>
