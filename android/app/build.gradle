@@ -140,4 +140,8 @@ dependencies {
     }
 }
 
-// Firebase Messaging remains enabled. Apply Google Services only when the app-specific\n// google-services.json is supplied; never commit credentials to this repository.\nif (file('google-services.json').exists()) {\n    apply plugin: 'com.google.gms.google-services'\n}
+// Firebase Messaging remains enabled. Apply Google Services only when the app-specific
+// google-services.json is supplied; never commit credentials to this repository.
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
