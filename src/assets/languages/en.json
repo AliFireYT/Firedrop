@@ -226,7 +226,6 @@
   "logOutOfAllDevices": "Log out of all devices",
   "tabs": "Tabs",
   "permissions": "Permissions",
-  "FiredropTagline": "All-in-one bookmark manager",
   "buttons": "Buttons",
   "highlightSavedPages": "Saved page indicator",
   "appearance": "Appearance",
@@ -293,7 +292,6 @@
   "extOpenWebsite": "Open Firedrop website",
   "extOpenSidePanel": "Open sidebar",
   "extOpenApp": "Open app",
-  "extInFiredrop": "in Firedrop",
   "disableTfa": "Disable Two-Factor Authentication",
   "bookmarkSaved": "Bookmark saved",
   "openAllBookmarks": "Open all bookmarks",
@@ -433,5 +431,7 @@
   "selected": "Selected",
   "automatically": "Automatically",
   "shareExtension": "Share extension",
-  "changeLaterInSettings": "You can change these options later in settings"
+  "changeLaterInSettings": "You can change these options later in settings",
+  "raindropTagline": "All-in-one bookmark manager",
+  "extInRaindrop": "in Firedrop"
 }
