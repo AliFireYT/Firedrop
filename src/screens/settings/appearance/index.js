@@ -18,7 +18,7 @@ function SettingsAppearance() {
 			<Form>
 				<PickFlatList
 					options={themes}
-					selected={appearance}
+					selected={appearance || 'fire'}
 					onSelect={onSelect} />
 			</Form>
 		</ScrollForm>
