@@ -51,7 +51,7 @@ function CollectionForm({
 	}
 
 	const onCoverTap = ()=>
-		navigation.navigate('collection/cover', { color, onChange })
+		navigation.navigate('collection/cover', { _id, color, onChange })
 
 	const onPublicTap = ()=>
 		onChange({ public: !isPublic })
@@ -91,7 +91,7 @@ function CollectionForm({
 
 				<Goto
 					last
-					icon={<Icon collectionId={_id} src={cover[0]} size={24} color='accent' />}
+					icon={<Icon collectionId={_id} src={coverFile?.uri || cover[0]} size={24} color='accent' />}
 					label={t.s('icon')}
 					onPress={onCoverTap} />
 			</Form>
