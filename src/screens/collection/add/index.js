@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import PropTypes from 'prop-types'
 import t from 't'
-import { Alert } from 'react-native'
 import { useSelector, useDispatch } from 'react-redux'
-import { oneCreate, oneCoverUpload } from 'data/actions/collections'
+import { oneCreate } from 'data/actions/collections'
 
 import Header from 'co/navigation/header'
 import Button, { Buttons } from 'co/button'
@@ -26,29 +25,11 @@ function AddCollectionForm({ route: { params={} }, navigation }) {
     const onSave = ()=>{
         setLoading(true)
 
-        const { coverFile, ...collectionData } = newItem
-
         dispatch(oneCreate(
-            collectionData,
+            newItem,
             item=>{
-                const finish = ()=>{
-                    navigation.goBack()
-                    params.onSuccess && params.onSuccess(item)
-                }
-
-                if (coverFile) {
-                    dispatch(oneCoverUpload(
-                        item._id,
-                        coverFile,
-                        finish,
-                        error=>{
-                            Alert.alert(t.s('error'), error?.message || String(error))
-                            finish()
-                        }
-                    ))
-                } else {
-                    finish()
-                }
+                navigation.goBack()
+                params.onSuccess && params.onSuccess(item)
             },
             ()=>{
                 setLoading(false)
