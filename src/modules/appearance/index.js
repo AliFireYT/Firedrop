@@ -20,8 +20,10 @@ export default function Appearance({ children }) {
     const override = useSelector(state=>state.local.appearance)
     const colorScheme = useFixedColorScheme()
 
+    const selectedTheme = override === 'auto' ? colorScheme : (override || 'fire')
+
     const theme = {
-        ...(Themes[override||colorScheme] || Themes.light),
+        ...(Themes[selectedTheme] || Themes.fire),
         ...Size
     }
 
