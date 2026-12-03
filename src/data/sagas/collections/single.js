@@ -115,7 +115,19 @@ export function* createCollection({obj={}, ignore=false, after, fromBlank=false,
 			}
 		}
 
-		const { item={} } = yield call(Api.post, 'collection', obj, {}, 3)
+		const { coverFile, ...collectionData } = obj
+        const { item: createdItem={} } = yield call(Api.post, 'collection', collectionData, {}, 3)
+
+        let item = createdItem
+        if (coverFile) {
+            try {
+                const { item: uploadedItem={} } = yield call(Api.upload, `collection/${item._id}/cover`, { cover: coverFile }, { timeout: 0 })
+                if (uploadedItem._id)
+                    item = uploadedItem
+            } catch (coverError) {
+                // Keep the newly created collection even if its optional icon upload fails.
+            }
+        }
 
 		item.new = true
 
