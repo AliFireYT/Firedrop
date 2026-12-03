@@ -22,7 +22,7 @@ export const Dialog = styled.View`
     background-color: rgba(0,0,0,0.55);
 `
 
-const DialogBox = styled.View`
+export const DialogBox = styled.View`
     width: 100%;
     max-width: 420px;
     align-self: center;
