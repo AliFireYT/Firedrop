@@ -18,7 +18,6 @@ import Create from 'screens/create'
 import * as Group from 'screens/group'
 import * as Tag from 'screens/tag'
 import * as Settings from 'screens/settings'
-import Ask from 'screens/ask'
 
 //deep links
 const linking = {
@@ -92,15 +91,10 @@ function Routes({ logged }) {
                     <Stack.Screen name='settings/backups' component={Settings.Backups} options={Settings.Backups.options} />
                     <Stack.Screen name='settings/browser' component={Settings.Browser} options={Settings.Browser.options} />
                     <Stack.Screen name='settings/files' component={Settings.Files} options={Settings.Files.options} />
-                    <Stack.Screen name='settings/pro' component={Settings.ProStatus} options={Settings.ProStatus.options} />
-                    <Stack.Screen name='settings/pro/purchase' component={Settings.ProPurchase} options={Settings.ProPurchase.options} />
                     <Stack.Screen name='settings/profile' component={Settings.Profile} options={Settings.Profile.options} />
                     <Stack.Screen name='settings/appearance' component={Settings.Appearance} options={Settings.Appearance.options} />
                     <Stack.Screen name='settings/language' component={Settings.Language} options={Settings.Language.options} />
                     <Stack.Screen name='settings/share_extension' component={Settings.ShareExtension} options={Settings.ShareExtension.options} />
-
-                    {/* Ask */}
-                    <Stack.Screen name='ask' component={Ask} options={Ask.options} />
                 </Stack.Group>
             ) : (
                 <Stack.Group>
