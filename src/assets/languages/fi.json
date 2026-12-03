@@ -218,7 +218,6 @@
   "extOpenWebsite": "Avaa Firedrop-sivusto",
   "extOpenSidePanel": "Avaa sivupalkki",
   "extOpenApp": "Avaa sovellus",
-  "extInFiredrop": "Firedropssa",
   "disableTfa": "Poista kaksivaiheinen todennus käytöstä",
   "bookmarkSaved": "Kirjanmerkki tallennettu",
   "openAllBookmarks": "Avaa kaikki kirjanmerkit",
@@ -358,5 +357,6 @@
   "selected": "Selected",
   "automatically": "Automatically",
   "shareExtension": "\"Jaa\"-laajennus",
-  "changeLaterInSettings": "You can change these options later in settings"
+  "changeLaterInSettings": "You can change these options later in settings",
+  "extInRaindrop": "Firedropssa"
 }
