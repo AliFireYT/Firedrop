@@ -1,7 +1,7 @@
 import t from 't'
 
 export default [
-    { id: 'fire',   icon: 'flame',      label: 'Fire Edition' },
+    { id: 'fire',   icon: 'droplet',    label: '🔥 Fire Edition' },
     { id: 'auto',   icon: 'contrast',   label: t.s('automatically') },
     { id: 'light',  icon: 'sun',        label: 'Light' },
     { id: 'dark',   icon: 'moon',       label: 'Midnight' },
