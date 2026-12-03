@@ -226,7 +226,6 @@
   "logOutOfAllDevices": "Cerrar sesión en todos los dispositivos",
   "tabs": "Pestañas",
   "permissions": "Permisos",
-  "FiredropTagline": "Gestor de marcadores todo en uno",
   "buttons": "Botones",
   "highlightSavedPages": "Resaltar las páginas guardadas",
   "appearance": "Apariencia",
@@ -291,7 +290,6 @@
   "extOpenWebsite": "Abrir sitio web de Firedrop",
   "extOpenSidePanel": "Abrir barra lateral",
   "extOpenApp": "Abrir aplicación",
-  "extInFiredrop": "en Firedrop",
   "disableTfa": "Desactivar autenticación de dos factores",
   "bookmarkSaved": "Marcador guardado",
   "openAllBookmarks": "Abrir todos los marcadores",
@@ -431,5 +429,7 @@
   "selected": "Selected",
   "automatically": "Automatically",
   "shareExtension": "Extensión para \"Compartir\"",
-  "changeLaterInSettings": "You can change these options later in settings"
+  "changeLaterInSettings": "You can change these options later in settings",
+  "raindropTagline": "Gestor de marcadores todo en uno",
+  "extInRaindrop": "en Firedrop"
 }
