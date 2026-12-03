@@ -6,7 +6,7 @@ import Goto from 'co/goto'
 
 export default function AppearanceItem({ last, navigation }){
     const appearance = useSelector(state=>state.local.appearance)
-    const active = themes.find(({id})=>id==appearance)
+    const active = themes.find(({id})=>id==(appearance || 'fire'))
 
     return (
         <Goto
