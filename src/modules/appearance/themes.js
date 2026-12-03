@@ -113,8 +113,8 @@ const fire = _.merge({}, dark, {
     },
     text: {
         regular: '#FF5A1F',
-        secondary: '#E89570',
-        tertiary: '#B96B4A',
+        secondary: '#FF5A1F',
+        tertiary: '#FF5A1F',
         disabled: '#80503C'
     },
     background: {
