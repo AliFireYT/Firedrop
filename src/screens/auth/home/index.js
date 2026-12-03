@@ -15,9 +15,6 @@ function AuthWelcome({ navigation }) {
 	const onApple = ()=>
 		navigation.navigate('native', { provider: 'apple' })
 
-	const onGoogle = ()=>
-		navigation.navigate('native', { provider: 'google' })
-
 	return (
 		<WelcomeView>
 			<IntroView>
@@ -45,11 +42,6 @@ function AuthWelcome({ navigation }) {
 					label={`${t.s('signInSocial')} Apple`}
 					onPress={onApple} />
 
-				<Goto
-					last
-					icon='google' variant='fill' color='google'
-					label={`${t.s('signInSocial')} Google`}
-					onPress={onGoogle} />
 			</Form>
 		</WelcomeView>
 	)
