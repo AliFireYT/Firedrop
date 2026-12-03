@@ -35,6 +35,9 @@ jobs:
         run: cp .env.example .env
       - name: Install JavaScript dependencies
         run: npm ci
+      - name: Print Android signing fingerprints
+        working-directory: android
+        run: ./gradlew signingReport --no-daemon
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a --no-daemon --stacktrace
