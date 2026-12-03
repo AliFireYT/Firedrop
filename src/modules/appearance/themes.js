@@ -105,8 +105,29 @@ const oled = _.merge({}, dark, {
     }
 })
 
+const fire = _.merge({}, dark, {
+    color: {
+        accent: '#FF5A1F',
+        border: '#FF5A1F55'
+    },
+    text: {
+        regular: '#FF5A1F',
+        secondary: '#E89570',
+        tertiary: '#B96B4A',
+        disabled: '#80503C'
+    },
+    background: {
+        regular: '#241708',
+        alternative: '#321F0D',
+        sidebar: '#1B1005',
+        disabled: '#FF5A1F18',
+        keyboard: '#3B2615'
+    }
+})
+
 export default {
     light,
     dark,
-    oled
+    oled,
+    fire
 }
