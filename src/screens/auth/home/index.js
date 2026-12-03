@@ -22,7 +22,7 @@ function AuthWelcome({ navigation }) {
 		<WelcomeView>
 			<IntroView>
 				<Image source={require('./assets/logoBig.png')} fadeDuration={0} />
-				<IntroTitle>{t.s('welcome')} Raindrop.io</IntroTitle>
+				<IntroTitle>{t.s('welcome')} Firedrop</IntroTitle>
 				<IntroSubtitle>{t.s('raindropTagline')}</IntroSubtitle>
 			</IntroView>
 
