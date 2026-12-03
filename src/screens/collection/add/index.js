@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import PropTypes from 'prop-types'
 import t from 't'
-import { useSelector, useDispatch } from 'react-redux'
-import { oneCreate } from 'data/actions/collections'
+import { Alert } from 'react-native'\nimport { useSelector, useDispatch } from 'react-redux'
+import { oneCreate, oneCoverUpload } from 'data/actions/collections'
 
 import Header from 'co/navigation/header'
 import Button, { Buttons } from 'co/button'
