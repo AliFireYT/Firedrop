@@ -31,7 +31,7 @@ function CollectionCovers({ route: { params={} }, navigation }) {
 
     const onUrlSave = ()=>{
         const value = (url || '').trim()
-        if (!/^https?:\\/\\//i.test(value)) {
+        if (!value.startsWith('http://') && !value.startsWith('https://')) {
             Alert.alert(t.s('error'), 'Enter a valid image URL beginning with http:// or https://')
             return
         }
@@ -114,7 +114,7 @@ function CollectionCovers({ route: { params={} }, navigation }) {
                 animationType='fade'
                 onRequestClose={close}>
                 <Dialog>
-                    <View>
+                    <DialogBox>
                         <DialogInput
                             value={url || ''}
                             onChangeText={setUrl}
@@ -129,7 +129,7 @@ function CollectionCovers({ route: { params={} }, navigation }) {
                             <Button title={t.s('cancel')} onPress={close} />
                             <Button title={t.s('add')} bold onPress={onUrlSave} />
                         </DialogButtons>
-                    </View>
+                    </DialogBox>
                 </Dialog>
             </Modal>
         </Wrap>
