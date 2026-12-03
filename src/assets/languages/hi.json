@@ -226,7 +226,6 @@
   "logOutOfAllDevices": "सभी उपकरणों से लॉग आउट करें",
   "tabs": "टैब्स",
   "permissions": "अनुमतियां",
-  "FiredropTagline": "ऑल-इन-वन बुकमार्क प्रबंधक",
   "buttons": "बटन",
   "highlightSavedPages": "सहेजे गए पृष्ठों को हाइलाइट करें",
   "appearance": "दिखावट",
@@ -281,7 +280,6 @@
   "extOpenWebsite": "Firedrop वेबसाइट खोलें",
   "extOpenSidePanel": "साइडबार खोलें",
   "extOpenApp": "ऐप खोलें",
-  "extInFiredrop": "Firedrop में",
   "disableTfa": "दो-कारक प्रमाणीकरण अक्षम करें",
   "bookmarkSaved": "बुकमार्क सहेजा गया",
   "openAllBookmarks": "सभी बुकमार्क खोलें",
@@ -421,5 +419,7 @@
   "selected": "Selected",
   "automatically": "Automatically",
   "shareExtension": "\"शेयर\" एक्सटेंशन",
-  "changeLaterInSettings": "You can change these options later in settings"
+  "changeLaterInSettings": "You can change these options later in settings",
+  "raindropTagline": "ऑल-इन-वन बुकमार्क प्रबंधक",
+  "extInRaindrop": "Firedrop में"
 }
