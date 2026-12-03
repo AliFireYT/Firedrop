@@ -31,7 +31,7 @@ function HomeScreen({ navigation }) {
 }
 
 HomeScreen.options = ({ navigation })=>({
-	title: 'Raindrop.io',
+	title: 'Firedrop',
 	headerTitleAlign: 'left',
 	headerStyle: {
 		elevation: 0,
