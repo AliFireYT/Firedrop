@@ -1,29 +1,91 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Alert, Modal, View } from 'react-native'
 import PropTypes from 'prop-types'
 import t from 't'
 import { useSelector, useDispatch } from 'react-redux'
+import { launchImageLibrary } from 'react-native-image-picker'
 import { load } from 'data/actions/covers'
+import { oneCoverUpload } from 'data/actions/collections'
 
-import { Wrap } from './style'
+import { Wrap, Actions, Dialog, DialogInput, DialogButtons } from './style'
 import Field from './field'
 import Items from './items'
+import Goto from 'co/goto'
+import Button from 'co/button'
+
+const getFileName = (type='image/jpeg')=>{
+    const ext = (type.split('/')[1] || 'jpeg').replace('jpeg','jpg')
+    return `collection-cover-${Date.now()}.${ext}`
+}
 
 function CollectionCovers({ route: { params={} }, navigation }) {
     const dispatch = useDispatch()
     const { query, items } = useSelector(state=>state.covers)
+    const [url, setUrl] = useState(null)
 
-    //search
     const onSearch = query=>{
         dispatch(load(query))
     }
 
-    //selection
+    const close = ()=>setUrl(null)
+
+    const onUrlSave = ()=>{
+        const value = (url || '').trim()
+        if (!/^https?:\\/\\//i.test(value)) {
+            Alert.alert(t.s('error'), 'Enter a valid image URL beginning with http:// or https://')
+            return
+        }
+
+        params.onChange && params.onChange({ cover: [value] })
+        close()
+        navigation.goBack()
+    }
+
+    const onGallery = async ()=>{
+        try{
+            const result = await launchImageLibrary({
+                mediaType: 'photo',
+                quality: 1,
+                selectionLimit: 1
+            })
+
+            if (result.didCancel)
+                return
+
+            if (result.errorCode)
+                throw new Error(result.errorMessage || result.errorCode)
+
+            const asset = result.assets?.[0]
+            if (!asset?.uri)
+                return
+
+            const cover = {
+                uri: asset.uri,
+                name: asset.fileName || getFileName(asset.type),
+                type: asset.type || 'image/jpeg'
+            }
+
+            if (params._id > 0) {
+                dispatch(oneCoverUpload(
+                    params._id,
+                    cover,
+                    ()=>navigation.goBack(),
+                    error=>Alert.alert(t.s('error'), error?.message || String(error))
+                ))
+            } else {
+                params.onChange && params.onChange({ coverFile: cover })
+                navigation.goBack()
+            }
+        }catch(error){
+            Alert.alert(t.s('error'), error?.message || String(error))
+        }
+    }
+
     const onSelect = cover=>{
         params.onChange && params.onChange({ cover: [ cover ] })
         navigation.goBack()
     }
 
-    //load on first open
     const initialQuery = useRef(query)
     useEffect(()=>{
         dispatch(load(initialQuery.current))
@@ -31,13 +93,45 @@ function CollectionCovers({ route: { params={} }, navigation }) {
 
     return (
         <Wrap>
-            <Field
-                query={query}
-                onSearch={onSearch} />
+            <Actions>
+                <Goto
+                    icon='image'
+                    label={t.s('add')+' '+t.s('images').toLowerCase()}
+                    onPress={onGallery} />
+                <Goto
+                    last
+                    icon='link'
+                    label='Use image URL'
+                    onPress={()=>setUrl('')} />
+            </Actions>
 
-            <Items
-                items={items}
-                onSelect={onSelect} />
+            <Field query={query} onSearch={onSearch} />
+            <Items items={items} onSelect={onSelect} />
+
+            <Modal
+                visible={url !== null}
+                transparent
+                animationType='fade'
+                onRequestClose={close}>
+                <Dialog>
+                    <View>
+                        <DialogInput
+                            value={url || ''}
+                            onChangeText={setUrl}
+                            placeholder='https://'
+                            autoFocus
+                            autoCapitalize='none'
+                            keyboardType='url'
+                            textContentType='URL'
+                            onSubmitEditing={onUrlSave}
+                            returnKeyType='done' />
+                        <DialogButtons>
+                            <Button title={t.s('cancel')} onPress={close} />
+                            <Button title={t.s('add')} bold onPress={onUrlSave} />
+                        </DialogButtons>
+                    </View>
+                </Dialog>
+            </Modal>
         </Wrap>
     )
 }
@@ -48,8 +142,9 @@ CollectionCovers.options = {
 }
 
 CollectionCovers.propTypes = {
-    route:  PropTypes.shape({
+    route: PropTypes.shape({
         params: PropTypes.shape({
+            _id: PropTypes.number,
             onChange: PropTypes.func
         })
     })
