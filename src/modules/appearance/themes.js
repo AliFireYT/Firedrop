@@ -108,6 +108,7 @@ const oled = _.merge({}, dark, {
 const fire = _.merge({}, dark, {
     color: {
         accent: '#FF5A1F',
+        orange: '#FF5A1F',
         border: '#FF5A1F55'
     },
     text: {
