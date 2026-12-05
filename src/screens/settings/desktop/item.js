@@ -1,12 +1,11 @@
 import { Linking } from 'react-native'
 import t from 't'
-import { links } from 'config'
 
 import Goto from 'co/goto'
 
 export default function DesktopItem({ last }) {
     const onPress = ()=>
-        Linking.openURL(links.help.desktopApp)
+        Linking.openURL('https://github.com/AliFireYT/Firedrop')
 
     return (
         <Goto
