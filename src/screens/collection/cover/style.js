@@ -11,8 +11,12 @@ export const Actions = styled.View`
     margin: ${({theme})=>theme.padding.medium}px;
     margin-bottom: 0;
     border-radius: ${({theme})=>theme.padding.medium}px;
-    background-color: ${({theme})=>theme.background.alternative};
+    background-color: ${({theme})=>theme.glass?.surface || theme.background.alternative};
     overflow: hidden;
+    ${({theme})=>theme.glass ? `
+        border-width: ${StyleSheet.hairlineWidth}px;
+        border-color: ${theme.glass.border};
+    ` : ''}
 `
 
 export const Dialog = styled.View`
@@ -28,13 +32,17 @@ export const DialogBox = styled.View`
     align-self: center;
     padding: ${({theme})=>theme.padding.medium}px;
     border-radius: ${({theme})=>theme.padding.medium}px;
-    background-color: ${({theme})=>theme.background.regular};
+    background-color: ${({theme})=>theme.glass?.raised || theme.background.regular};
+    ${({theme})=>theme.glass ? `
+        border-width: ${StyleSheet.hairlineWidth}px;
+        border-color: ${theme.glass.border};
+    ` : ''}
 `
 
 export const DialogInput = styled(BaseInput)`
     min-height: 48px;
     border-width: ${StyleSheet.hairlineWidth}px;
-    border-color: ${({theme})=>theme.color.border};
+    border-color: ${({theme})=>theme.glass?.border || theme.color.border};
     border-radius: ${({theme})=>theme.padding.small}px;
     padding-horizontal: ${({theme})=>theme.padding.medium}px;
     margin-bottom: ${({theme})=>theme.padding.medium}px;
