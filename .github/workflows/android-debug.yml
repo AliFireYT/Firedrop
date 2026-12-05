@@ -1,4 +1,4 @@
-name: Android debug APK
+name: Android optimized test APK
 
 on:
   push:
@@ -38,12 +38,12 @@ jobs:
       - name: Print Android signing fingerprints
         working-directory: android
         run: ./gradlew signingReport --no-daemon
-      - name: Build debug APK
+      - name: Build optimized APK
         working-directory: android
-        run: ./gradlew assembleDebug -PreactNativeArchitectures=arm64-v8a --no-daemon --stacktrace
+        run: ./gradlew assembleOptimized -PreactNativeArchitectures=arm64-v8a --no-daemon --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: firedrop-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: firedrop-optimized-apk
+          path: android/app/build/outputs/apk/optimized/app-optimized.apk
           if-no-files-found: error
