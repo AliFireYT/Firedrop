@@ -41,7 +41,7 @@ const common = {
     },
 
     text: {},
-    
+
     background: {
         warning: '#fff3cd',
         info: '#CDE1FE',
@@ -123,6 +123,12 @@ const fire = _.merge({}, dark, {
         sidebar: '#1D1209',
         disabled: '#FFFFFF0D',
         keyboard: '#3A291D'
+    },
+    glass: {
+        surface: 'rgba(255, 232, 213, 0.055)',
+        raised: 'rgba(255, 232, 213, 0.085)',
+        border: 'rgba(255, 205, 174, 0.16)',
+        highlight: 'rgba(255, 255, 255, 0.10)'
     }
 })
 
