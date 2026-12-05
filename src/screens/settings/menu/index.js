@@ -7,15 +7,12 @@ import { Form, FormSection, ScrollForm } from 'co/form'
 import { SectionText } from 'co/style/section'
 
 import Backups from '../backups/item'
-import Blog from '../blog/item'
 import Browser from '../browser/item'
 import Desktop from '../desktop/item'
 import Files from '../files/item'
-import Help from '../help/item'
 import Import from '../import/item'
 import Logout from '../logout/item'
 import Profile from '../profile/item'
-import Support from '../support/item'
 import Appearance from '../appearance/item'
 import Language from '../language/item'
 import ShareExtension from '../share_extension/item'
@@ -44,9 +41,7 @@ function SettingsMenu(props) {
             <FormSection><SectionText>Firedrop {appVersion} ({Platform.OS})</SectionText></FormSection>
             <Form>
                 <Desktop {...props} />
-                <Blog {...props} />
-                <Help {...props} />
-                <Support last {...props} />
+
             </Form>
 
             <Form>
